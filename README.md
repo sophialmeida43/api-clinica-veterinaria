@@ -1,8 +1,8 @@
-# 🐕 Sistema Clinica Veterinaria - Projeto final curso Back-end
+# 🐕 Sistema Clínica Veterinária - Projeto final curso Back-end
 
-Projeto final de back-end desenvolvido para o curso profissionalizante de Backend do Senai, com foco na criação de uma API REST para gerenciamento de pets e usuários (clientes e admin) em uma clinica veterinaria.
+O sistema permite realizar operações completas de CRUD (Create, Read, Update e Delete) para o gerenciamento de pets e usuários, contemplando diferentes perfis de acesso: CLIENTE e ADMIN.
 
-A aplicação implementa operações completas de CRUD para pets e usuários, com uso de DTOs, validações de dados, arquitetura em camadas e configuração de segurança via Spring Security.
+A aplicação foi desenvolvida utilizando Java e Spring Boot, aplicando conceitos de arquitetura em camadas, persistência de dados com Spring Data JPA, transferência de informações por meio de DTOs, validação de dados e autenticação com Spring Security.
 
 ---
 
@@ -18,12 +18,11 @@ A aplicação implementa operações completas de CRUD para pets e usuários, co
   -  MariaDB
   -  Postman
 
-
 ---
 
  ## 🧠 Arquitetura do Projeto
 
-O projeto segue uma arquitetura em camadas baseada no ecossistema Spring Boot, com separação clara de responsabilidades:
+O projeto utiliza uma arquitetura em camadas (Layered Architecture), seguindo o padrão de organização do ecossistema Spring Boot, com separação clara de responsabilidades:
 
 ```
 api.clinica.veterinaria
@@ -68,41 +67,68 @@ api.clinica.veterinaria
 
 # 🗄️ Banco de Dados e Segurança
 
-O projeto utiliza MariaDB para persistência de dados, com configuração via application.properties. A aplicação está protegida com Spring Security, exigindo autenticação HTTP Basic para acessar os endpoints.
+A aplicação utiliza o MariaDB como sistema gerenciador de banco de dados (SGBD), responsável pelo armazenamento e pela persistência das informações de pets e usuários.
 
-### Credenciais de acesso (para desenvolvimento)
+A integração com o banco é realizada por meio do Spring Data JPA, facilitando as operações de consulta, inserção, atualização e remoção de registros.
+
+As configurações de conexão e demais propriedades da aplicação são definidas no arquivo `application.properties`.
+
+### 🔐 Segurança e Autenticação
+
+A segurança da API é implementada utilizando o Spring Security, com autenticação HTTP Basic para proteger o acesso aos endpoints.
+
+Para fins de desenvolvimento e testes, são utilizadas as seguintes credenciais de exemplo:
     
-| Método | Endpoint                     |
+| Método | Credencial                   |
 |--------|------------------------------|
 |Usuário | exemplo_user                 |
-| Senha  | exemplo_senha                |
+|Senha   | exemplo_senha                |
+
+O projeto também utiliza um enum Perfil para representar os tipos de usuários disponíveis no sistema:
+
+- CLIENTE
+
+- ADMIN
 
 ---
 
 # 📦 Funcionalidades da API
 
-  -  Cadastro de pets (nome, espécie, data de nascimento)
-  -  Consulta de pets (geral e por ID)
-  -  Atualização de pets
-  -  Remoção de pets
-  -  Cadastro de usuários (nome, perfil: CLIENTE ou ADMIN)
-  -  Consulta de usuários (geral e por ID)
-  -  Atualização de usuários
-  -  Remoção de usuários
+🐾 Gerenciamento de Pets
+- Cadastro de pets com informações como nome, espécie e data de nascimento.
+- Consulta de todos os pets cadastrados.
+- Busca de um pet específico por ID.
+- Atualização das informações de um pet.
+- Remoção de registros de pets.
 
-# 📌 Validações e Regras
+👤 Gerenciamento de Usuários
 
-A aplicação implementa validações para garantir a integridade dos dados, evitando registros com campos nulos, inconsistentes ou inválidos. O perfil de usuário é mapeado como enum para garantir apenas os valores permitidos.
+- Cadastro de usuários com nome e perfil de acesso.
+- Consulta de todos os usuários cadastrados.
+- Busca de um usuário específico por ID.
+- Atualização das informações de um usuário.
+- Remoção de registros de usuários.
 
 ---
 
-# 🔧 Testes da API
+# 📌 Validações e Regras
 
-Toda a API foi testada utilizando Postman, permitindo validação visual e funcional de todas as operações CRUD. Os endpoints foram documentados com exemplos de requisições e respostas.
+A aplicação utiliza mecanismos de validação para garantir a integridade das informações recebidas pelas requisições HTTP.
+
+Entre os recursos aplicados, destacam-se:
+
+- Bean Validation: utilização de anotações de validação, como @Valid, para verificar os dados recebidos.
+- DTOs: estruturação e validação dos dados de entrada e saída da API.
+- Enums: padronização dos perfis de usuário, limitando os valores possíveis a CLIENTE e ADMIN.
+- Exceções personalizadas: implementação de classes específicas para representar situações como recursos não encontrados e dados inválidos.
+
+Esses mecanismos contribuem para uma aplicação mais consistente, organizada e confiável
 
 ---
 
 # 🎯 Objetivos do Projeto
+
+O desenvolvimento do projeto permitiu aplicar e consolidar conhecimentos fundamentais de desenvolvimento back-end, incluindo:
 
   -  Construir uma API REST com Spring Boot
   -  Aplicar arquitetura em camadas
@@ -112,6 +138,8 @@ Toda a API foi testada utilizando Postman, permitindo validação visual e funci
   -  Validar dados com anotações @Valid e tratamento de exceções
   -  Documentar a API com exemplos de uso via Postman
  -   Simular um sistema real de gerenciamento de pets e usuários em clinica veterinaria
+
+O sistema simula uma solução de gerenciamento de informações para uma clínica veterinária, aplicando conceitos e práticas utilizados no desenvolvimento de aplicações back-end.
 
 ---
 
